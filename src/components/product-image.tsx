@@ -3,15 +3,16 @@
 import * as Icons from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { categories } from "@/lib/data";
+import { CATEGORY_ILLUSTRATIONS } from "@/components/product-illustrations";
 import { cn } from "@/lib/utils";
 
 const GRADIENTS = [
-  "from-blue-500/25 via-slate-900 to-slate-950",
-  "from-violet-500/25 via-slate-900 to-slate-950",
-  "from-cyan-500/25 via-slate-900 to-slate-950",
-  "from-emerald-500/25 via-slate-900 to-slate-950",
-  "from-pink-500/25 via-slate-900 to-slate-950",
-  "from-amber-500/25 via-slate-900 to-slate-950",
+  "from-blue-600 via-blue-900 to-slate-950",
+  "from-violet-600 via-violet-900 to-slate-950",
+  "from-cyan-600 via-cyan-900 to-slate-950",
+  "from-emerald-600 via-emerald-900 to-slate-950",
+  "from-pink-600 via-pink-900 to-slate-950",
+  "from-amber-600 via-amber-900 to-slate-950",
 ];
 
 function hashString(value: string) {
@@ -35,6 +36,7 @@ export function ProductImage({
   iconClassName?: string;
 }) {
   const categoryInfo = categories.find((c) => c.slug === category);
+  const Illustration = CATEGORY_ILLUSTRATIONS[category];
   const iconName = (categoryInfo?.icon ?? "Package") as keyof typeof Icons;
   const Icon = (Icons[iconName] as LucideIcon) ?? Icons.Package;
   const gradient = GRADIENTS[hashString(seed) % GRADIENTS.length];
@@ -47,7 +49,11 @@ export function ProductImage({
         className
       )}
     >
-      <Icon className={cn("text-white/25", iconClassName ?? "size-16")} strokeWidth={1.25} />
+      {Illustration ? (
+        <Illustration className={cn("drop-shadow-lg", iconClassName ?? "size-16")} />
+      ) : (
+        <Icon className={cn("text-white/80", iconClassName ?? "size-16")} strokeWidth={1.25} />
+      )}
     </div>
   );
 }

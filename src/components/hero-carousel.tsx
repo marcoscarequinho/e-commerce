@@ -1,0 +1,128 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type Slide = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  cta: string;
+  href: string;
+  gradient: string;
+};
+
+const slides: Slide[] = [
+  {
+    eyebrow: "Lançamento",
+    title: "Galaxy S24 Ultra chegou",
+    description: "S Pen integrada, câmera de 200MP e até 12x sem juros.",
+    cta: "Conferir oferta",
+    href: "/produtos/smartphone-galaxy-s24-ultra",
+    gradient: "from-blue-600/40 via-slate-900 to-slate-950",
+  },
+  {
+    eyebrow: "Ofertas relâmpago",
+    title: "Até 30% OFF em notebooks",
+    description: "Performance para trabalho, estudo e jogos com preços especiais por tempo limitado.",
+    cta: "Ver ofertas",
+    href: "/ofertas",
+    gradient: "from-emerald-500/30 via-slate-900 to-slate-950",
+  },
+  {
+    eyebrow: "Casa inteligente",
+    title: "Automatize sua rotina",
+    description: "Câmeras, lâmpadas e tomadas inteligentes com até 20% de desconto.",
+    cta: "Explorar smart home",
+    href: "/produtos?categoria=smart-home",
+    gradient: "from-violet-500/30 via-slate-900 to-slate-950",
+  },
+];
+
+export function HeroCarousel() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  const [selected, setSelected] = useState(0);
+
+  const scrollTo = useCallback((index: number) => emblaApi?.scrollTo(index), [emblaApi]);
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    const onSelect = () => setSelected(emblaApi.selectedScrollSnap());
+    emblaApi.on("select", onSelect);
+    onSelect();
+    return () => {
+      emblaApi.off("select", onSelect);
+    };
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    const interval = setInterval(() => emblaApi.scrollNext(), 6000);
+    return () => clearInterval(interval);
+  }, [emblaApi]);
+
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-white/10">
+      <div ref={emblaRef} className="overflow-hidden">
+        <div className="flex">
+          {slides.map((slide) => (
+            <div key={slide.title} className="relative min-w-0 flex-[0_0_100%]">
+              <div
+                className={cn(
+                  "flex min-h-[280px] flex-col justify-center gap-4 bg-gradient-to-br bg-grid px-6 py-10 sm:min-h-[360px] sm:px-12",
+                  slide.gradient
+                )}
+              >
+                <span className="w-fit rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/80">
+                  {slide.eyebrow}
+                </span>
+                <h2 className="max-w-lg text-3xl font-bold text-balance text-white sm:text-4xl">{slide.title}</h2>
+                <p className="max-w-md text-sm text-white/70 sm:text-base">{slide.description}</p>
+                <Link
+                  href={slide.href}
+                  className="mt-2 w-fit rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-brand-foreground transition hover:bg-brand-dim"
+                >
+                  {slide.cta}
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <button
+        onClick={scrollPrev}
+        aria-label="Slide anterior"
+        className="absolute left-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/40 p-2 text-white backdrop-blur transition hover:bg-black/60 sm:flex"
+      >
+        <ChevronLeft className="size-5" />
+      </button>
+      <button
+        onClick={scrollNext}
+        aria-label="Próximo slide"
+        className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/40 p-2 text-white backdrop-blur transition hover:bg-black/60 sm:flex"
+      >
+        <ChevronRight className="size-5" />
+      </button>
+
+      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5">
+        {slides.map((slide, i) => (
+          <button
+            key={slide.title}
+            onClick={() => scrollTo(i)}
+            aria-label={`Ir para slide ${i + 1}`}
+            className={cn(
+              "h-1.5 rounded-full transition-all",
+              i === selected ? "w-6 bg-brand" : "w-1.5 bg-white/40"
+            )}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

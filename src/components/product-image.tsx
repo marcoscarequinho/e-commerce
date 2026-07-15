@@ -42,7 +42,7 @@ export function ProductImage({
   return (
     <div
       className={cn(
-        "relative flex items-center justify-center overflow-hidden bg-gradient-to-br bg-grid",
+        "relative flex items-center justify-center overflow-hidden bg-linear-to-br bg-grid",
         gradient,
         className
       )}

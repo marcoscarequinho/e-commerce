@@ -82,7 +82,7 @@ export function HeroCarousel() {
               <div key={slide.title} className="relative min-w-0 flex-[0_0_100%]">
                 <div
                   className={cn(
-                    "flex min-h-[320px] flex-col-reverse items-center gap-6 bg-gradient-to-br bg-grid px-6 py-8 sm:min-h-[380px] sm:flex-row sm:gap-4 sm:px-12",
+                    "flex min-h-[320px] flex-col-reverse items-center gap-6 bg-linear-to-br bg-grid px-6 py-8 sm:min-h-[380px] sm:flex-row sm:gap-4 sm:px-12",
                     slide.gradient
                   )}
                 >

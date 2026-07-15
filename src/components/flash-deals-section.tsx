@@ -16,7 +16,7 @@ export function FlashDealsSection() {
     .sort()[0];
 
   return (
-    <section className="rounded-2xl border border-amber-500/20 bg-gradient-to-br from-amber-500/10 via-card to-card p-5 sm:p-6">
+    <section className="rounded-2xl border border-amber-500/20 bg-linear-to-br from-amber-500/10 via-card to-card p-5 sm:p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="flex size-9 items-center justify-center rounded-full bg-amber-500 text-amber-950">

@@ -10,7 +10,7 @@ export function NewsletterSection() {
   const [email, setEmail] = useState("");
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-brand/20 bg-gradient-to-br from-brand/15 via-card to-card p-6 sm:p-10">
+    <section className="relative overflow-hidden rounded-2xl border border-brand/20 bg-linear-to-br from-brand/15 via-card to-card p-6 sm:p-10">
       <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
         <span className="flex size-12 items-center justify-center rounded-full bg-brand/15 text-brand">
           <Mail className="size-6" />

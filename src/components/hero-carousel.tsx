@@ -82,11 +82,12 @@ export function HeroCarousel() {
               <div key={slide.title} className="relative min-w-0 flex-[0_0_100%]">
                 <div
                   className={cn(
-                    "flex min-h-[320px] flex-col-reverse items-center gap-6 bg-linear-to-br bg-grid px-6 py-8 sm:min-h-[380px] sm:flex-row sm:gap-4 sm:px-12",
+                    "relative flex min-h-[320px] flex-col-reverse items-center gap-6 bg-linear-to-br px-6 py-8 sm:min-h-[380px] sm:flex-row sm:gap-4 sm:px-12",
                     slide.gradient
                   )}
                 >
-                  <div className="flex flex-1 flex-col items-center gap-4 text-center sm:items-start sm:text-left">
+                  <div aria-hidden className="absolute inset-0 bg-grid" />
+                  <div className="relative flex flex-1 flex-col items-center gap-4 text-center sm:items-start sm:text-left">
                     <span className="w-fit rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/80">
                       {slide.eyebrow}
                     </span>

@@ -44,15 +44,16 @@ export function ProductImage({
   return (
     <div
       className={cn(
-        "relative flex items-center justify-center overflow-hidden bg-linear-to-br bg-grid",
+        "relative flex items-center justify-center overflow-hidden bg-linear-to-br",
         gradient,
         className
       )}
     >
+      <div aria-hidden className="absolute inset-0 bg-grid" />
       {Illustration ? (
-        <Illustration className={cn("drop-shadow-lg", iconClassName ?? "size-16")} />
+        <Illustration className={cn("relative drop-shadow-lg", iconClassName ?? "size-16")} />
       ) : (
-        <Icon className={cn("text-white/80", iconClassName ?? "size-16")} strokeWidth={1.25} />
+        <Icon className={cn("relative text-white/80", iconClassName ?? "size-16")} strokeWidth={1.25} />
       )}
     </div>
   );

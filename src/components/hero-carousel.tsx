@@ -25,7 +25,7 @@ const slides: Slide[] = [
     description: "S Pen integrada, câmera de 200MP e até 12x sem juros.",
     cta: "Conferir oferta",
     href: "/produtos/smartphone-galaxy-s24-ultra",
-    gradient: "from-blue-600/40 via-slate-900 to-slate-950",
+    gradient: "from-blue-700 via-blue-950 to-slate-950",
     productSlug: "smartphone-galaxy-s24-ultra",
   },
   {
@@ -34,7 +34,7 @@ const slides: Slide[] = [
     description: "Performance para trabalho, estudo e jogos com preços especiais por tempo limitado.",
     cta: "Ver ofertas",
     href: "/ofertas",
-    gradient: "from-emerald-500/30 via-slate-900 to-slate-950",
+    gradient: "from-emerald-700 via-emerald-950 to-slate-950",
     productSlug: "lenovo-ideapad-gaming",
   },
   {
@@ -43,7 +43,7 @@ const slides: Slide[] = [
     description: "Câmeras, lâmpadas e tomadas inteligentes com até 20% de desconto.",
     cta: "Explorar smart home",
     href: "/produtos?categoria=smart-home",
-    gradient: "from-violet-500/30 via-slate-900 to-slate-950",
+    gradient: "from-violet-700 via-violet-950 to-slate-950",
     productSlug: "camera-seguranca-wifi",
   },
 ];
@@ -101,16 +101,18 @@ export function HeroCarousel() {
                   </div>
 
                   {product && (
-                    <Link
-                      href={`/produtos/${product.slug}`}
-                      className="shrink-0 transition hover:scale-[1.03]"
-                    >
+                    <Link href={`/produtos/${product.slug}`} className="group relative shrink-0">
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 scale-125 rounded-full bg-white/20 blur-3xl transition group-hover:bg-white/25"
+                      />
                       <ProductImage
                         category={product.category}
                         seed={product.id}
-                        className="size-40 rounded-2xl shadow-2xl ring-1 ring-white/15 sm:size-56"
-                        iconClassName="size-20 sm:size-28"
+                        className="relative size-40 rounded-2xl shadow-2xl ring-1 ring-white/20 transition group-hover:scale-[1.04] sm:size-64"
+                        iconClassName="size-20 sm:size-32"
                       />
+                      <div aria-hidden className="mx-auto mt-3 h-3 w-2/3 rounded-full bg-black/40 blur-md" />
                     </Link>
                   )}
                 </div>

@@ -54,7 +54,7 @@ export function ProductFilters({ className }: { className?: string }) {
                 onClick={() => setParam("categoria", active ? null : category.slug)}
                 className={cn(
                   "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm transition",
-                  active ? "bg-brand/15 text-brand" : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
+                  active ? "bg-brand/15 text-brand" : "text-muted-foreground hover:bg-accent hover:text-foreground"
                 )}
               >
                 <Icon className="size-4 shrink-0" />
@@ -91,7 +91,7 @@ export function ProductFilters({ className }: { className?: string }) {
               placeholder="Mín"
               defaultValue={activeMin}
               onBlur={(e) => setParam("precoMin", e.target.value || null)}
-              className="h-9 border-white/10 bg-secondary/60 text-sm"
+              className="h-9 border-border bg-secondary/60 text-sm"
             />
             <span className="text-muted-foreground">-</span>
             <Input
@@ -99,7 +99,7 @@ export function ProductFilters({ className }: { className?: string }) {
               placeholder="Máx"
               defaultValue={activeMax}
               onBlur={(e) => setParam("precoMax", e.target.value || null)}
-              className="h-9 border-white/10 bg-secondary/60 text-sm"
+              className="h-9 border-border bg-secondary/60 text-sm"
             />
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -110,7 +110,7 @@ export function ProductFilters({ className }: { className?: string }) {
                   setParam("precoMin", preset.min || null);
                   setParam("precoMax", preset.max || null);
                 }}
-                className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-muted-foreground hover:border-brand/40 hover:text-foreground"
+                className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground hover:border-brand/40 hover:text-foreground"
               >
                 {preset.label}
               </button>
@@ -131,7 +131,7 @@ export function ProductFilters({ className }: { className?: string }) {
                 "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition",
                 activeRating === String(value)
                   ? "bg-brand/15 text-brand"
-                  : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
               )}
             >
               <StarRating rating={value} />

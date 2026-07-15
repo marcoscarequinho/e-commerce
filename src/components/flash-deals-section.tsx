@@ -1,10 +1,14 @@
+"use client";
+
 import { Zap } from "lucide-react";
 import { getFlashDeals } from "@/lib/data";
+import { useCatalogStore } from "@/lib/catalog-store";
 import { ProductCard } from "@/components/product-card";
 import { CountdownTimer } from "@/components/countdown-timer";
 
 export function FlashDealsSection() {
-  const deals = getFlashDeals();
+  const products = useCatalogStore((state) => state.products);
+  const deals = getFlashDeals(products);
   if (deals.length === 0) return null;
   const earliestEnd = deals
     .map((d) => d.flashDealEndsAt)

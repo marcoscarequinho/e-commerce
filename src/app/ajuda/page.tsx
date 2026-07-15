@@ -42,7 +42,7 @@ export default function AjudaPage() {
       </div>
 
       <h2 className="mb-4 mt-12 text-xl font-bold">Perguntas frequentes</h2>
-      <Accordion className="rounded-2xl border border-white/10 bg-card px-2">
+      <Accordion className="rounded-2xl border border-border bg-card px-2">
         {FAQS.map((faq) => (
           <AccordionItem key={faq.question} value={faq.question}>
             <AccordionTrigger className="px-3 text-left text-sm font-medium">{faq.question}</AccordionTrigger>
@@ -56,7 +56,7 @@ export default function AjudaPage() {
 
 function ContactCard({ icon: Icon, title, description }: { icon: React.ElementType; title: string; description: string }) {
   return (
-    <div className="flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-card p-5 text-center">
+    <div className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-5 text-center">
       <Icon className="size-5 text-brand" />
       <p className="text-sm font-semibold">{title}</p>
       <p className="text-xs text-muted-foreground">{description}</p>

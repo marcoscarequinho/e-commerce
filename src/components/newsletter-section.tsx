@@ -35,7 +35,7 @@ export function NewsletterSection() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="seu@email.com"
-            className="h-11 flex-1 border-white/10 bg-secondary/60"
+            className="h-11 flex-1 border-border bg-secondary/60"
           />
           <Button type="submit" className="h-11 shrink-0">
             Quero meu cupom

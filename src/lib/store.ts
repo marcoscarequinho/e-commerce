@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { products } from "@/lib/data";
+import { useCatalogStore } from "@/lib/catalog-store";
 import type { CartItem } from "@/lib/types";
 
 type StoreState = {
@@ -60,6 +60,7 @@ export const useStore = create<StoreState>()(
 
 export function useCartDetails() {
   const cart = useStore((state) => state.cart);
+  const products = useCatalogStore((state) => state.products);
   return cart
     .map((item) => {
       const product = products.find((p) => p.id === item.productId);
@@ -75,5 +76,6 @@ export function useCartCount() {
 
 export function useWishlistProducts() {
   const wishlist = useStore((state) => state.wishlist);
+  const products = useCatalogStore((state) => state.products);
   return products.filter((p) => wishlist.includes(p.id));
 }

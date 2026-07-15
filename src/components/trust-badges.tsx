@@ -13,7 +13,7 @@ export function TrustBadges() {
       {badges.map((badge) => (
         <div
           key={badge.title}
-          className="flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-card p-5 text-center"
+          className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-5 text-center"
         >
           <badge.icon className="size-6 text-brand" />
           <p className="text-sm font-semibold">{badge.title}</p>

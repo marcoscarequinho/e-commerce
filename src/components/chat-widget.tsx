@@ -44,8 +44,8 @@ export function ChatWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {open && (
-        <div className="flex h-[28rem] w-[22rem] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-white/10 bg-popover shadow-2xl">
-          <div className="flex items-center justify-between border-b border-white/10 bg-brand/10 px-4 py-3">
+        <div className="flex h-[28rem] w-[22rem] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-border bg-popover shadow-2xl">
+          <div className="flex items-center justify-between border-b border-border bg-brand/10 px-4 py-3">
             <div className="flex items-center gap-2">
               <span className="flex size-8 items-center justify-center rounded-full bg-brand text-brand-foreground">
                 <Zap className="size-4" fill="currentColor" />
@@ -81,7 +81,7 @@ export function ChatWidget() {
                 <button
                   key={reply}
                   onClick={() => send(reply)}
-                  className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-muted-foreground hover:border-brand/50 hover:text-foreground"
+                  className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground hover:border-brand/50 hover:text-foreground"
                 >
                   {reply}
                 </button>
@@ -94,13 +94,13 @@ export function ChatWidget() {
               e.preventDefault();
               send(draft);
             }}
-            className="flex items-center gap-2 border-t border-white/10 p-3"
+            className="flex items-center gap-2 border-t border-border p-3"
           >
             <input
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Digite sua mensagem..."
-              className="h-10 flex-1 rounded-full border border-white/10 bg-secondary/60 px-4 text-sm outline-none focus:ring-2 focus:ring-primary/50"
+              className="h-10 flex-1 rounded-full border border-border bg-secondary/60 px-4 text-sm outline-none focus:ring-2 focus:ring-primary/50"
             />
             <Button type="submit" size="icon" className="size-10 shrink-0 rounded-full">
               <Send className="size-4" />

@@ -79,7 +79,7 @@ export default function CheckoutPage() {
       <Stepper current={step} />
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_340px]">
-        <div className="rounded-2xl border border-white/10 bg-card p-6">
+        <div className="rounded-2xl border border-border bg-card p-6">
           {step === 0 && <PersonalStep />}
           {step === 1 && <AddressStep />}
           {step === 2 && <PaymentStep payment={payment} setPayment={setPayment} />}
@@ -109,7 +109,7 @@ export default function CheckoutPage() {
           </div>
         </div>
 
-        <div className="h-fit space-y-3 rounded-2xl border border-white/10 bg-card p-5">
+        <div className="h-fit space-y-3 rounded-2xl border border-border bg-card p-5">
           <h2 className="text-sm font-semibold">Resumo</h2>
           <div className="max-h-56 space-y-2 overflow-y-auto text-sm">
             {items.map(({ product, quantity }) => (
@@ -121,7 +121,7 @@ export default function CheckoutPage() {
               </div>
             ))}
           </div>
-          <div className="space-y-1.5 border-t border-white/10 pt-3 text-sm text-muted-foreground">
+          <div className="space-y-1.5 border-t border-border pt-3 text-sm text-muted-foreground">
             <div className="flex justify-between">
               <span>Subtotal</span>
               <span>{formatPrice(subtotal)}</span>
@@ -137,7 +137,7 @@ export default function CheckoutPage() {
               </div>
             )}
           </div>
-          <div className="flex justify-between border-t border-white/10 pt-3 text-lg font-bold">
+          <div className="flex justify-between border-t border-border pt-3 text-lg font-bold">
             <span>Total</span>
             <span>{formatPrice(total)}</span>
           </div>
@@ -160,7 +160,7 @@ function Stepper({ current }: { current: number }) {
                   ? "border-brand bg-brand text-brand-foreground"
                   : i === current
                     ? "border-brand text-brand"
-                    : "border-white/15 text-muted-foreground"
+                    : "border-border text-muted-foreground"
               )}
             >
               {i < current ? <Check className="size-4" /> : i + 1}
@@ -170,7 +170,7 @@ function Stepper({ current }: { current: number }) {
             </span>
           </div>
           {i < STEPS.length - 1 && (
-            <div className={cn("mx-2 h-0.5 flex-1", i < current ? "bg-brand" : "bg-white/10")} />
+            <div className={cn("mx-2 h-0.5 flex-1", i < current ? "bg-brand" : "bg-border")} />
           )}
         </div>
       ))}
@@ -251,7 +251,7 @@ function PaymentOption({
   return (
     <Label
       htmlFor={value}
-      className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 p-4 has-[[data-state=checked]]:border-brand has-[[data-state=checked]]:bg-brand/10"
+      className="flex cursor-pointer items-center gap-3 rounded-xl border border-border p-4 has-[[data-state=checked]]:border-brand has-[[data-state=checked]]:bg-brand/10"
     >
       <RadioGroupItem value={value} id={value} />
       <Icon className="size-5 text-brand" />
@@ -271,7 +271,7 @@ function Field({
   return (
     <div className={cn("space-y-1.5", className)}>
       <Label className="text-xs text-muted-foreground">{label}</Label>
-      <Input required className="h-10 border-white/10 bg-secondary/60" {...props} />
+      <Input required className="h-10 border-border bg-secondary/60" {...props} />
     </div>
   );
 }

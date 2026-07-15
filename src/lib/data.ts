@@ -796,34 +796,34 @@ export const products: Product[] = [
   },
 ];
 
-export function getProductBySlug(slug: string) {
-  return products.find((p) => p.slug === slug);
+export function getProductBySlug(slug: string, list: Product[] = products) {
+  return list.find((p) => p.slug === slug);
 }
 
-export function getProductsByCategory(categorySlug: string) {
-  return products.filter((p) => p.category === categorySlug);
+export function getProductsByCategory(categorySlug: string, list: Product[] = products) {
+  return list.filter((p) => p.category === categorySlug);
 }
 
-export function getRelatedProducts(product: Product, limit = 4) {
-  return products
+export function getRelatedProducts(product: Product, limit = 4, list: Product[] = products) {
+  return list
     .filter((p) => p.id !== product.id && p.category === product.category)
     .slice(0, limit);
 }
 
-export function getBestSellers() {
-  return products.filter((p) => p.isBestSeller);
+export function getBestSellers(list: Product[] = products) {
+  return list.filter((p) => p.isBestSeller);
 }
 
-export function getFlashDeals() {
-  return products.filter((p) => p.isFlashDeal);
+export function getFlashDeals(list: Product[] = products) {
+  return list.filter((p) => p.isFlashDeal);
 }
 
-export function getNewArrivals() {
-  return products.filter((p) => p.isNew);
+export function getNewArrivals(list: Product[] = products) {
+  return list.filter((p) => p.isNew);
 }
 
-export function getDeals() {
-  return products.filter((p) => p.originalPrice);
+export function getDeals(list: Product[] = products) {
+  return list.filter((p) => p.originalPrice);
 }
 
 export function formatPrice(value: number) {

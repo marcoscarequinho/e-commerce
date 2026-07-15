@@ -32,7 +32,7 @@ export function ProductActions({ product }: { product: Product }) {
                 onClick={() => setColor(c)}
                 className={cn(
                   "rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
-                  color === c ? "border-brand bg-brand/15 text-brand" : "border-white/10 text-muted-foreground hover:border-white/25"
+                  color === c ? "border-brand bg-brand/15 text-brand" : "border-border text-muted-foreground hover:border-ring/50"
                 )}
               >
                 {c}
@@ -44,7 +44,7 @@ export function ProductActions({ product }: { product: Product }) {
 
       <div className="flex items-center gap-4">
         <p className="text-sm font-medium">Quantidade</p>
-        <div className="flex items-center rounded-full border border-white/10">
+        <div className="flex items-center rounded-full border border-border">
           <button
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             className="flex size-9 items-center justify-center text-muted-foreground hover:text-foreground"
@@ -89,7 +89,7 @@ export function ProductActions({ product }: { product: Product }) {
         <Button
           size="lg"
           variant="outline"
-          className="border-white/10 px-4"
+          className="border-border px-4"
           aria-label="Favoritar"
           onClick={() => {
             toggleWishlist(product.id);

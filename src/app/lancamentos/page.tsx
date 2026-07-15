@@ -1,11 +1,13 @@
+"use client";
+
 import { Sparkles } from "lucide-react";
 import { getNewArrivals } from "@/lib/data";
+import { useCatalogStore } from "@/lib/catalog-store";
 import { ProductCard } from "@/components/product-card";
 
-export const metadata = { title: "Lançamentos — Voltix" };
-
 export default function LancamentosPage() {
-  const items = getNewArrivals();
+  const products = useCatalogStore((state) => state.products);
+  const items = getNewArrivals(products);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">

@@ -34,7 +34,7 @@ export function ProductReviews({ initialReviews, rating, reviewCount }: { initia
             setDraft("");
             toast.success("Avaliação publicada. Obrigado pelo feedback!");
           }}
-          className="rounded-xl border border-white/10 bg-secondary/30 p-4"
+          className="rounded-xl border border-border bg-secondary/30 p-4"
         >
           <p className="mb-2 text-sm font-medium">Deixe sua avaliação</p>
           <div className="mb-3 flex gap-1">
@@ -48,7 +48,7 @@ export function ProductReviews({ initialReviews, rating, reviewCount }: { initia
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Conte como foi sua experiência com o produto..."
-            className="border-white/10 bg-secondary/60"
+            className="border-border bg-secondary/60"
           />
           <Button type="submit" size="sm" className="mt-3">
             Publicar avaliação
@@ -60,7 +60,7 @@ export function ProductReviews({ initialReviews, rating, reviewCount }: { initia
             <p className="text-sm text-muted-foreground">Este produto ainda não tem avaliações. Seja o primeiro!</p>
           )}
           {reviews.map((review) => (
-            <div key={review.id} className="border-b border-white/5 pb-4 last:border-b-0">
+            <div key={review.id} className="border-b border-border pb-4 last:border-b-0">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-semibold">{review.author}</p>
                 <p className="text-xs text-muted-foreground">{review.date}</p>

@@ -1,26 +1,39 @@
+"use client";
+
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { CheckCircle2 } from "lucide-react";
-import { categories, formatPrice, getProductBySlug, getRelatedProducts, products } from "@/lib/data";
+import { useParams } from "next/navigation";
+import { CheckCircle2, PackageX } from "lucide-react";
+import { categories, formatPrice, getProductBySlug, getRelatedProducts } from "@/lib/data";
+import { useCatalogStore } from "@/lib/catalog-store";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductActions } from "@/components/product-actions";
 import { ProductReviews } from "@/components/product-reviews";
 import { ShippingCalculator } from "@/components/shipping-calculator";
 import { StarRating } from "@/components/star-rating";
 import { ProductCard } from "@/components/product-card";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
-}
+export default function ProductPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const products = useCatalogStore((state) => state.products);
+  const product = getProductBySlug(slug, products);
 
-export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const product = getProductBySlug(slug);
-  if (!product) notFound();
+  if (!product) {
+    return (
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-24 text-center">
+        <PackageX className="size-10 text-muted-foreground" />
+        <h1 className="text-xl font-bold">Produto não encontrado</h1>
+        <p className="text-sm text-muted-foreground">Este produto pode ter sido removido do catálogo.</p>
+        <Button render={<Link href="/produtos" />} className="mt-2">
+          Ver produtos
+        </Button>
+      </div>
+    );
+  }
 
   const category = categories.find((c) => c.slug === product.category);
-  const related = getRelatedProducts(product);
+  const related = getRelatedProducts(product, 4, products);
   const discountPct = product.originalPrice
     ? Math.round(100 - (product.price / product.originalPrice) * 100)
     : null;
@@ -50,7 +63,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             )}
           </div>
 
-          <div className="mt-5 rounded-2xl border border-white/10 bg-card p-5">
+          <div className="mt-5 rounded-2xl border border-border bg-card p-5">
             {product.originalPrice && (
               <div className="mb-1 flex items-center gap-2">
                 <p className="text-sm text-muted-foreground line-through">{formatPrice(product.originalPrice)}</p>
@@ -87,7 +100,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             {product.description}
           </TabsContent>
           <TabsContent value="especificacoes" className="pt-6">
-            <table className="w-full max-w-2xl border-collapse overflow-hidden rounded-xl border border-white/10 text-sm">
+            <table className="w-full max-w-2xl border-collapse overflow-hidden rounded-xl border border-border text-sm">
               <tbody>
                 {product.specs.map((spec, i) => (
                   <tr key={spec.label} className={i % 2 === 0 ? "bg-card" : "bg-secondary/30"}>

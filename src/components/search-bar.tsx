@@ -4,7 +4,8 @@ import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
-import { products, formatPrice } from "@/lib/data";
+import { formatPrice } from "@/lib/data";
+import { useCatalogStore } from "@/lib/catalog-store";
 import { Input } from "@/components/ui/input";
 import { ProductImage } from "@/components/product-image";
 import { cn } from "@/lib/utils";
@@ -14,12 +15,13 @@ export function SearchBar({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
+  const products = useCatalogStore((state) => state.products);
 
   const suggestions = useMemo(() => {
     if (query.trim().length < 2) return [];
     const q = query.trim().toLowerCase();
     return products.filter((p) => p.name.toLowerCase().includes(q)).slice(0, 5);
-  }, [query]);
+  }, [query, products]);
 
   function submit(term: string) {
     const value = term.trim();
@@ -47,7 +49,7 @@ export function SearchBar({ className }: { className?: string }) {
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
           placeholder="Buscar smartphones, notebooks, fones..."
-          className="h-11 rounded-full border-white/10 bg-secondary/60 pl-9 pr-9 text-sm focus-visible:ring-primary"
+          className="h-11 rounded-full border-border bg-secondary/60 pl-9 pr-9 text-sm focus-visible:ring-primary"
         />
         {query && (
           <button
@@ -62,13 +64,13 @@ export function SearchBar({ className }: { className?: string }) {
       </form>
 
       {open && suggestions.length > 0 && (
-        <div className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-xl border border-white/10 bg-popover shadow-2xl">
+        <div className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-xl border border-border bg-popover shadow-2xl">
           {suggestions.map((product) => (
             <Link
               key={product.id}
               href={`/produtos/${product.slug}`}
               onClick={() => setOpen(false)}
-              className="flex items-center gap-3 border-b border-white/5 p-3 last:border-b-0 hover:bg-white/5"
+              className="flex items-center gap-3 border-b border-border p-3 last:border-b-0 hover:bg-accent"
             >
               <ProductImage
                 category={product.category}
@@ -84,7 +86,7 @@ export function SearchBar({ className }: { className?: string }) {
           ))}
           <button
             onMouseDown={() => submit(query)}
-            className="w-full bg-white/5 p-2.5 text-center text-xs font-medium text-brand hover:bg-white/10"
+            className="w-full bg-accent/50 p-2.5 text-center text-xs font-medium text-brand hover:bg-accent"
           >
             Ver todos os resultados para &ldquo;{query}&rdquo;
           </button>

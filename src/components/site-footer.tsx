@@ -21,7 +21,7 @@ const payments = ["Pix", "Visa", "Mastercard", "Elo", "Boleto", "Amex"];
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-white/10 bg-surface">
+    <footer className="mt-16 border-t border-border bg-surface">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-5 lg:px-8">
         <div className="lg:col-span-2">
           <Link href="/" className="flex items-center gap-1.5 text-xl font-bold tracking-tight">
@@ -61,21 +61,26 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-white/5">
+      <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-2">
             {payments.map((method) => (
               <span
                 key={method}
-                className="rounded-md border border-white/10 bg-secondary/60 px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                className="rounded-md border border-border bg-secondary/60 px-2.5 py-1 text-xs font-medium text-muted-foreground"
               >
                 {method}
               </span>
             ))}
           </div>
-          <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Voltix Tecnologia Ltda. CNPJ 00.000.000/0001-00. Todos os direitos reservados.
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="text-xs text-muted-foreground">
+              &copy; {new Date().getFullYear()} Voltix Tecnologia Ltda. CNPJ 00.000.000/0001-00. Todos os direitos reservados.
+            </p>
+            <Link href="/admin" className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
+              Painel administrativo
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
@@ -104,7 +109,7 @@ function SocialIcon({ href, label, children }: { href: string; label: string; ch
     <Link
       href={href}
       aria-label={label}
-      className="flex size-9 items-center justify-center rounded-full border border-white/10 bg-secondary/60 text-muted-foreground transition hover:border-brand/50 hover:text-brand"
+      className="flex size-9 items-center justify-center rounded-full border border-border bg-secondary/60 text-muted-foreground transition hover:border-brand/50 hover:text-brand"
     >
       {children}
     </Link>

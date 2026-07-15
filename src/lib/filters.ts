@@ -1,4 +1,3 @@
-import { products } from "@/lib/data";
 import type { Product } from "@/lib/types";
 
 export type ProductFilters = {
@@ -11,8 +10,8 @@ export type ProductFilters = {
   busca?: string;
 };
 
-export function filterAndSortProducts(filters: ProductFilters): Product[] {
-  let result = [...products];
+export function filterAndSortProducts(list: Product[], filters: ProductFilters): Product[] {
+  let result = [...list];
 
   if (filters.categoria) {
     result = result.filter((p) => p.category === filters.categoria);

@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <TooltipProvider>
@@ -39,7 +39,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <SiteFooter />
           <ChatWidget />
-          <Toaster richColors position="top-center" theme="dark" />
+          <Toaster richColors position="top-center" theme="light" />
         </TooltipProvider>
       </body>
     </html>

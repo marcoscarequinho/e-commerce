@@ -24,7 +24,7 @@ export function ProductSort() {
 
   return (
     <Select value={current} onValueChange={(value) => setParam("ordenar", value === "relevancia" ? null : value)}>
-      <SelectTrigger className="h-9 w-[190px] border-white/10 bg-secondary/60 text-sm">
+      <SelectTrigger className="h-9 w-[190px] border-border bg-secondary/60 text-sm">
         <SelectValue placeholder="Ordenar por" />
       </SelectTrigger>
       <SelectContent>

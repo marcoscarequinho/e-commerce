@@ -1,11 +1,13 @@
+"use client";
+
 import { Zap } from "lucide-react";
 import { getDeals } from "@/lib/data";
+import { useCatalogStore } from "@/lib/catalog-store";
 import { ProductCard } from "@/components/product-card";
 
-export const metadata = { title: "Ofertas — Voltix" };
-
 export default function OfertasPage() {
-  const deals = getDeals();
+  const products = useCatalogStore((state) => state.products);
+  const deals = getDeals(products);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">

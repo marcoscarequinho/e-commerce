@@ -34,8 +34,8 @@ export function SiteHeader() {
   const wishlist = useStore((state) => state.wishlist);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-background/85 backdrop-blur-md supports-backdrop-filter:bg-background/70">
-      <div className="border-b border-white/5 bg-surface-2/60 py-1.5 text-center text-xs text-muted-foreground">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md supports-backdrop-filter:bg-background/70">
+      <div className="border-b border-border bg-surface-2/60 py-1.5 text-center text-xs text-muted-foreground">
         Frete grátis em compras acima de R$ 299 &middot; Em até 12x sem juros
       </div>
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
@@ -43,7 +43,7 @@ export function SiteHeader() {
           <SheetTrigger render={<Button variant="ghost" size="icon" className="lg:hidden" />}>
             <Menu className="size-5" />
           </SheetTrigger>
-          <SheetContent side="left" className="w-[300px] border-white/10 bg-background sm:w-[340px]">
+          <SheetContent side="left" className="w-[300px] border-border bg-background sm:w-[340px]">
             <SheetHeader>
               <SheetTitle>
                 <Logo />
@@ -104,7 +104,7 @@ export function SiteHeader() {
         <SearchBar />
       </div>
 
-      <nav className="hidden border-t border-white/5 lg:block">
+      <nav className="hidden border-t border-border lg:block">
         <div className="mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-4 py-2.5 text-sm scrollbar-none sm:px-6 lg:px-8">
           {categories.map((category) => (
             <CategoryNavLink key={category.slug} slug={category.slug} icon={category.icon}>
@@ -154,7 +154,7 @@ function MobileNavLink({ href, icon, children }: { href: string; icon: string; c
       href={href}
       className={cn(
         "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-foreground/90",
-        "hover:bg-white/5"
+        "hover:bg-accent"
       )}
     >
       <Icon className="size-4.5 text-brand" />

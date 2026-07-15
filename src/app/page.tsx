@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getBestSellers } from "@/lib/data";
+import { useCatalogStore } from "@/lib/catalog-store";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { CategoryGrid } from "@/components/category-grid";
 import { FlashDealsSection } from "@/components/flash-deals-section";
@@ -10,7 +13,8 @@ import { TrustBadges } from "@/components/trust-badges";
 import { ProductCard } from "@/components/product-card";
 
 export default function Home() {
-  const bestSellers = getBestSellers();
+  const products = useCatalogStore((state) => state.products);
+  const bestSellers = getBestSellers(products);
 
   return (
     <div className="mx-auto max-w-7xl space-y-14 px-4 py-8 sm:px-6 lg:px-8">

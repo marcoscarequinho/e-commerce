@@ -55,7 +55,7 @@ export default function CartPage() {
           {items.map(({ product, quantity }) => (
             <div
               key={product.id}
-              className="flex gap-4 rounded-2xl border border-white/10 bg-card p-4"
+              className="flex gap-4 rounded-2xl border border-border bg-card p-4"
             >
               <Link href={`/produtos/${product.slug}`} className="shrink-0">
                 <ProductImage
@@ -82,7 +82,7 @@ export default function CartPage() {
                   </button>
                 </div>
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center rounded-full border border-white/10">
+                  <div className="flex items-center rounded-full border border-border">
                     <button
                       onClick={() => setQuantity(product.id, quantity - 1)}
                       className="flex size-8 items-center justify-center text-muted-foreground hover:text-foreground"
@@ -106,7 +106,7 @@ export default function CartPage() {
           ))}
         </div>
 
-        <div className="h-fit space-y-4 rounded-2xl border border-white/10 bg-card p-5">
+        <div className="h-fit space-y-4 rounded-2xl border border-border bg-card p-5">
           <h2 className="text-lg font-bold">Resumo do pedido</h2>
 
           <div className="flex gap-2">
@@ -116,7 +116,7 @@ export default function CartPage() {
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                 placeholder="Cupom de desconto"
-                className="h-10 border-white/10 bg-secondary/60 pl-9 text-sm"
+                className="h-10 border-border bg-secondary/60 pl-9 text-sm"
               />
             </div>
             <Button
@@ -139,7 +139,7 @@ export default function CartPage() {
             </p>
           )}
 
-          <div className="space-y-2 border-t border-white/10 pt-4 text-sm">
+          <div className="space-y-2 border-t border-border pt-4 text-sm">
             <div className="flex justify-between text-muted-foreground">
               <span>Subtotal</span>
               <span>{formatPrice(subtotal)}</span>
@@ -156,7 +156,7 @@ export default function CartPage() {
             </div>
           </div>
 
-          <div className="flex justify-between border-t border-white/10 pt-4 text-lg font-bold">
+          <div className="flex justify-between border-t border-border pt-4 text-lg font-bold">
             <span>Total</span>
             <span>{formatPrice(total)}</span>
           </div>

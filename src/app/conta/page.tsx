@@ -74,7 +74,7 @@ export default function AccountPage() {
 
         <TabsContent value="pedidos" className="space-y-3 pt-6">
           {MOCK_ORDERS.map((order) => (
-            <div key={order.id} className="rounded-2xl border border-white/10 bg-card p-4 sm:p-5">
+            <div key={order.id} className="rounded-2xl border border-border bg-card p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold">Pedido #{order.id}</p>
@@ -108,7 +108,7 @@ export default function AccountPage() {
         </TabsContent>
 
         <TabsContent value="enderecos" className="space-y-3 pt-6">
-          <div className="rounded-2xl border border-white/10 bg-card p-5">
+          <div className="rounded-2xl border border-border bg-card p-5">
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 size-5 shrink-0 text-brand" />
               <div>
@@ -121,7 +121,7 @@ export default function AccountPage() {
           </div>
           <button
             onClick={() => toast.info("Formulário de novo endereço em breve")}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-5 text-sm text-muted-foreground hover:border-brand/40 hover:text-foreground"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-border p-5 text-sm text-muted-foreground hover:border-brand/40 hover:text-foreground"
           >
             <PlusCircle className="size-4" /> Adicionar novo endereço
           </button>
@@ -133,19 +133,19 @@ export default function AccountPage() {
               e.preventDefault();
               toast.success("Dados atualizados com sucesso!");
             }}
-            className="max-w-lg space-y-4 rounded-2xl border border-white/10 bg-card p-5"
+            className="max-w-lg space-y-4 rounded-2xl border border-border bg-card p-5"
           >
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">Nome completo</Label>
-              <Input value={name} onChange={(e) => setName(e.target.value)} className="h-10 border-white/10 bg-secondary/60" />
+              <Input value={name} onChange={(e) => setName(e.target.value)} className="h-10 border-border bg-secondary/60" />
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">E-mail</Label>
-              <Input type="email" defaultValue="marcos@email.com" className="h-10 border-white/10 bg-secondary/60" />
+              <Input type="email" defaultValue="marcos@email.com" className="h-10 border-border bg-secondary/60" />
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">Telefone</Label>
-              <Input defaultValue="(21) 90000-0000" className="h-10 border-white/10 bg-secondary/60" />
+              <Input defaultValue="(21) 90000-0000" className="h-10 border-border bg-secondary/60" />
             </div>
             <Button type="submit">Salvar alterações</Button>
           </form>
@@ -182,11 +182,11 @@ function AuthScreen({ onAuth }: { onAuth: (name: string) => void }) {
           >
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">E-mail</Label>
-              <Input type="email" required placeholder="voce@email.com" className="h-10 border-white/10 bg-secondary/60" />
+              <Input type="email" required placeholder="voce@email.com" className="h-10 border-border bg-secondary/60" />
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">Senha</Label>
-              <Input type="password" required placeholder="••••••••" className="h-10 border-white/10 bg-secondary/60" />
+              <Input type="password" required placeholder="••••••••" className="h-10 border-border bg-secondary/60" />
             </div>
             <Button type="submit" className="w-full">Entrar</Button>
           </form>
@@ -204,15 +204,15 @@ function AuthScreen({ onAuth }: { onAuth: (name: string) => void }) {
           >
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">Nome completo</Label>
-              <Input name="nome" required placeholder="Seu nome" className="h-10 border-white/10 bg-secondary/60" />
+              <Input name="nome" required placeholder="Seu nome" className="h-10 border-border bg-secondary/60" />
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">E-mail</Label>
-              <Input type="email" required placeholder="voce@email.com" className="h-10 border-white/10 bg-secondary/60" />
+              <Input type="email" required placeholder="voce@email.com" className="h-10 border-border bg-secondary/60" />
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">Senha</Label>
-              <Input type="password" required placeholder="••••••••" className="h-10 border-white/10 bg-secondary/60" />
+              <Input type="password" required placeholder="••••••••" className="h-10 border-border bg-secondary/60" />
             </div>
             <Button type="submit" className="w-full">Criar conta</Button>
           </form>
@@ -234,10 +234,10 @@ function SocialLogin({ onAuth }: { onAuth: (name: string) => void }) {
         <Separator className="flex-1" /> ou continue com <Separator className="flex-1" />
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3">
-        <Button variant="outline" className="border-white/10" onClick={() => onAuth("Marcos Rodrigues")}>
+        <Button variant="outline" className="border-border" onClick={() => onAuth("Marcos Rodrigues")}>
           Google
         </Button>
-        <Button variant="outline" className="border-white/10" onClick={() => onAuth("Marcos Rodrigues")}>
+        <Button variant="outline" className="border-border" onClick={() => onAuth("Marcos Rodrigues")}>
           Facebook
         </Button>
       </div>

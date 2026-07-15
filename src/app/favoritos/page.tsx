@@ -19,7 +19,7 @@ export default function FavoritosPage() {
       <p className="mb-6 text-sm text-muted-foreground">{items.length} produtos salvos</p>
 
       {items.length === 0 ? (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-card py-24 text-center">
+        <div className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-card py-24 text-center">
           <Heart className="size-10 text-muted-foreground" />
           <p className="font-medium">Sua lista de favoritos está vazia</p>
           <p className="max-w-sm text-sm text-muted-foreground">

@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getProductBySlug } from "@/lib/data";
+import { ProductImage } from "@/components/product-image";
 import { cn } from "@/lib/utils";
 
 type Slide = {
@@ -13,6 +15,7 @@ type Slide = {
   cta: string;
   href: string;
   gradient: string;
+  productSlug: string;
 };
 
 const slides: Slide[] = [
@@ -23,6 +26,7 @@ const slides: Slide[] = [
     cta: "Conferir oferta",
     href: "/produtos/smartphone-galaxy-s24-ultra",
     gradient: "from-blue-600/40 via-slate-900 to-slate-950",
+    productSlug: "smartphone-galaxy-s24-ultra",
   },
   {
     eyebrow: "Ofertas relâmpago",
@@ -31,6 +35,7 @@ const slides: Slide[] = [
     cta: "Ver ofertas",
     href: "/ofertas",
     gradient: "from-emerald-500/30 via-slate-900 to-slate-950",
+    productSlug: "lenovo-ideapad-gaming",
   },
   {
     eyebrow: "Casa inteligente",
@@ -39,6 +44,7 @@ const slides: Slide[] = [
     cta: "Explorar smart home",
     href: "/produtos?categoria=smart-home",
     gradient: "from-violet-500/30 via-slate-900 to-slate-950",
+    productSlug: "camera-seguranca-wifi",
   },
 ];
 
@@ -67,31 +73,50 @@ export function HeroCarousel() {
   }, [emblaApi]);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/10">
+    <div className="relative overflow-hidden rounded-2xl border border-border">
       <div ref={emblaRef} className="overflow-hidden">
         <div className="flex">
-          {slides.map((slide) => (
-            <div key={slide.title} className="relative min-w-0 flex-[0_0_100%]">
-              <div
-                className={cn(
-                  "flex min-h-[280px] flex-col justify-center gap-4 bg-gradient-to-br bg-grid px-6 py-10 sm:min-h-[360px] sm:px-12",
-                  slide.gradient
-                )}
-              >
-                <span className="w-fit rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/80">
-                  {slide.eyebrow}
-                </span>
-                <h2 className="max-w-lg text-3xl font-bold text-balance text-white sm:text-4xl">{slide.title}</h2>
-                <p className="max-w-md text-sm text-white/70 sm:text-base">{slide.description}</p>
-                <Link
-                  href={slide.href}
-                  className="mt-2 w-fit rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-brand-foreground transition hover:bg-brand-dim"
+          {slides.map((slide) => {
+            const product = getProductBySlug(slide.productSlug);
+            return (
+              <div key={slide.title} className="relative min-w-0 flex-[0_0_100%]">
+                <div
+                  className={cn(
+                    "flex min-h-[320px] flex-col-reverse items-center gap-6 bg-gradient-to-br bg-grid px-6 py-8 sm:min-h-[380px] sm:flex-row sm:gap-4 sm:px-12",
+                    slide.gradient
+                  )}
                 >
-                  {slide.cta}
-                </Link>
+                  <div className="flex flex-1 flex-col items-center gap-4 text-center sm:items-start sm:text-left">
+                    <span className="w-fit rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/80">
+                      {slide.eyebrow}
+                    </span>
+                    <h2 className="max-w-lg text-3xl font-bold text-balance text-white sm:text-4xl">{slide.title}</h2>
+                    <p className="max-w-md text-sm text-white/70 sm:text-base">{slide.description}</p>
+                    <Link
+                      href={slide.href}
+                      className="mt-2 w-fit rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-brand-foreground transition hover:bg-brand-dim"
+                    >
+                      {slide.cta}
+                    </Link>
+                  </div>
+
+                  {product && (
+                    <Link
+                      href={`/produtos/${product.slug}`}
+                      className="shrink-0 transition hover:scale-[1.03]"
+                    >
+                      <ProductImage
+                        category={product.category}
+                        seed={product.id}
+                        className="size-40 rounded-2xl shadow-2xl ring-1 ring-white/15 sm:size-56"
+                        iconClassName="size-20 sm:size-28"
+                      />
+                    </Link>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

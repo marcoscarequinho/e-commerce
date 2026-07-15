@@ -12,7 +12,7 @@ export function CategoryGrid() {
           <Link
             key={category.slug}
             href={`/produtos?categoria=${category.slug}`}
-            className="group flex flex-col items-center gap-2.5 rounded-2xl border border-white/10 bg-card p-4 text-center transition hover:-translate-y-1 hover:border-brand/40"
+            className="group flex flex-col items-center gap-2.5 rounded-2xl border border-border bg-card p-4 text-center transition hover:-translate-y-1 hover:border-brand/40"
           >
             <span className="flex size-12 items-center justify-center rounded-xl bg-brand/10 text-brand transition group-hover:bg-brand group-hover:text-brand-foreground">
               <Icon className="size-6" />

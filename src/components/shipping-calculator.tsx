@@ -22,7 +22,7 @@ export function ShippingCalculator({ freeShipping }: { freeShipping?: boolean })
   const [results, setResults] = useState<Result[] | null>(null);
 
   return (
-    <div className="rounded-xl border border-white/10 bg-secondary/30 p-4">
+    <div className="rounded-xl border border-border bg-secondary/30 p-4">
       <p className="mb-2.5 flex items-center gap-2 text-sm font-medium">
         <Truck className="size-4 text-brand" /> Calcular frete e prazo
       </p>
@@ -38,7 +38,7 @@ export function ShippingCalculator({ freeShipping }: { freeShipping?: boolean })
           onChange={(e) => setCep(e.target.value)}
           placeholder="00000-000"
           maxLength={9}
-          className="h-9 border-white/10 bg-secondary/60 text-sm"
+          className="h-9 border-border bg-secondary/60 text-sm"
         />
         <Button type="submit" size="sm" variant="secondary">
           Calcular

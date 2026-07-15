@@ -19,7 +19,7 @@ export function ProductGallery({ productId, category, images }: { productId: str
             onClick={() => setActive(i)}
             className={cn(
               "size-16 shrink-0 overflow-hidden rounded-lg border-2 transition",
-              active === i ? "border-brand" : "border-white/10 opacity-70 hover:opacity-100"
+              active === i ? "border-brand" : "border-border opacity-70 hover:opacity-100"
             )}
           >
             <ProductImage category={category} seed={`${productId}-${image}`} className="size-full" iconClassName="size-6" />
@@ -29,7 +29,7 @@ export function ProductGallery({ productId, category, images }: { productId: str
 
       <button
         onClick={() => setZoomOpen(true)}
-        className="group relative flex-1 overflow-hidden rounded-2xl border border-white/10"
+        className="group relative flex-1 overflow-hidden rounded-2xl border border-border"
         aria-label="Ampliar imagem"
       >
         <ProductImage
@@ -44,7 +44,7 @@ export function ProductGallery({ productId, category, images }: { productId: str
       </button>
 
       <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
-        <DialogContent className="max-w-2xl border-white/10 bg-background p-2">
+        <DialogContent className="max-w-2xl border-border bg-background p-2">
           <DialogTitle className="sr-only">Imagem ampliada do produto</DialogTitle>
           <ProductImage
             category={category}

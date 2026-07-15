@@ -5,39 +5,67 @@ import Link from "next/link";
 import {
   Banknote,
   Check,
-  CheckCircle2,
   CreditCard,
   MapPin,
   QrCode,
   User,
 } from "lucide-react";
 import { formatPrice } from "@/lib/data";
-import { useCartDetails, useStore } from "@/lib/store";
+import { useCartDetails } from "@/lib/store";
 import { useMounted } from "@/hooks/use-mounted";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 const STEPS = ["Dados pessoais", "Endereço", "Pagamento", "Confirmação"];
 
 export default function CheckoutPage() {
   const mounted = useMounted();
   const items = useCartDetails();
-  const clearCart = useStore((state) => state.clearCart);
   const [step, setStep] = useState(0);
   const [payment, setPayment] = useState("pix");
-  const [orderId, setOrderId] = useState<string | null>(null);
+  const [isRedirecting, setIsRedirecting] = useState(false);
 
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   const shipping = subtotal > 299 || subtotal === 0 ? 0 : 24.9;
   const pixDiscount = payment === "pix" ? subtotal * 0.05 : 0;
   const total = subtotal + shipping - pixDiscount;
 
+  async function handleConfirm() {
+    setIsRedirecting(true);
+    try {
+      const response = await fetch("/api/mercadopago/preference", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: items.map(({ product, quantity }) => ({
+            id: product.id,
+            title: product.name,
+            quantity,
+            unit_price: product.price,
+          })),
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.initPoint) {
+        throw new Error(data.error ?? "Falha ao iniciar pagamento");
+      }
+
+      window.location.href = data.initPoint;
+    } catch (error) {
+      console.error(error);
+      toast.error("Não foi possível iniciar o pagamento. Tente novamente.");
+      setIsRedirecting(false);
+    }
+  }
+
   if (!mounted) return null;
 
-  if (items.length === 0 && !orderId) {
+  if (items.length === 0) {
     return (
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-24 text-center">
         <h1 className="text-xl font-bold">Seu carrinho está vazio</h1>
@@ -45,29 +73,6 @@ export default function CheckoutPage() {
         <Button render={<Link href="/produtos" />} className="mt-2">
           Ver produtos
         </Button>
-      </div>
-    );
-  }
-
-  if (orderId) {
-    return (
-      <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 px-4 py-24 text-center">
-        <span className="flex size-16 items-center justify-center rounded-full bg-neon/15 text-neon">
-          <CheckCircle2 className="size-9" />
-        </span>
-        <h1 className="text-2xl font-bold">Pedido confirmado!</h1>
-        <p className="text-sm text-muted-foreground">
-          Seu pedido <span className="font-semibold text-foreground">#{orderId}</span> foi realizado com sucesso.
-          Você vai receber atualizações por e-mail e pode acompanhar tudo na sua conta.
-        </p>
-        <div className="mt-4 flex gap-3">
-          <Button render={<Link href="/conta" />} variant="secondary">
-            Acompanhar pedido
-          </Button>
-          <Button render={<Link href="/produtos" />}>
-            Continuar comprando
-          </Button>
-        </div>
       </div>
     );
   }
@@ -95,15 +100,8 @@ export default function CheckoutPage() {
             {step < 2 ? (
               <Button onClick={() => setStep((s) => Math.min(2, s + 1))}>Continuar</Button>
             ) : (
-              <Button
-                className="glow-brand"
-                onClick={() => {
-                  const id = Math.random().toString(36).slice(2, 9).toUpperCase();
-                  setOrderId(id);
-                  clearCart();
-                }}
-              >
-                Confirmar pedido
+              <Button className="glow-brand" onClick={handleConfirm} disabled={isRedirecting}>
+                {isRedirecting ? "Redirecionando..." : "Confirmar pedido"}
               </Button>
             )}
           </div>
